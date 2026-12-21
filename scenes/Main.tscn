@@ -1,0 +1,38 @@
+extends Node3D
+
+# Main scene for nivmo_1game - Rocket League clone
+
+# Child scenes
+@export var car_scene: String = "res://scenes/car.tscn"
+@export var ball_scene: String = "res://scenes/ball.tscn"
+
+# Game script reference
+@onready var game := $Game
+
+# Create instances
+func _ready():
+    # Load and add car scene
+    var car_scene_resource = load(car_scene)
+    if car_scene_resource:
+        var car_instance = car_scene_resource.instantiate()
+        add_child(car_instance)
+        game.$Car = car_instance
+        car_instance.name = "Car"
+        car_instance.position = Vector3(0, 0.5, 5)
+        print("🚗 Car loaded and positioned")
+    
+    # Load and add ball scene
+    var ball_scene_resource = load(ball_scene)
+    if ball_scene_resource:
+        var ball_instance = ball_scene_resource.instantiate()
+        add_child(ball_instance)
+        game.$Ball = ball_instance
+        ball_instance.name = "Ball"
+        ball_instance.position = Vector3(0, 1, 0)
+        ball_instance.velocity = Vector3(0, 0, 0)
+        print("⚽ Ball loaded and positioned")
+    
+    print("🎮 nivmo_1game main scene ready!")
+
+func _process(delta):
+    pass
