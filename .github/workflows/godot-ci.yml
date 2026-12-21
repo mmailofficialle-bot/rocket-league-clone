@@ -1,0 +1,31 @@
+name: Godot CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Godot 4.3
+        uses: godotengine/setup-godot@v2
+        with:
+          version: 4.3
+          
+      - name: Grant execute permissions to gradlew
+        run: chmod +x gradlew
+        
+      - name: Export Godot project
+        run: |
+          godot --headless --export "Android" "nivmo_1game.apk"
+          
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nivmo_1game-apk
+          path: nivmo_1game.apk
