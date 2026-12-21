@@ -1,0 +1,31 @@
+extends Spatial
+
+# Ball node for nivmo_1game - Rocket League clone
+
+@onready var collision_shape := $CollisionShape
+@onready var mesh := $Mesh
+
+func _ready():
+    print("⚽ Ball initialized")
+    position = Vector3(0, 1, 0)
+    
+    # Set ball properties
+    if mesh:
+        mesh.resource_name = "Ball"
+        
+func _physics_process(delta):
+    # Apply gravity and movement
+    global_position += velocity * delta
+    
+    # Simple gravity
+    if global_position.y > 0:
+        velocity.y -= 9.8 * delta  # gravity
+    
+    # Ground collision
+    if global_position.y <= 0:
+        global_position = Vector3(global_position.x, 0, global_position.z)
+        velocity.y = -velocity.y * 0.5  # bounce with loss
+        
+# Exported variables
+export var velocity = Vector3(0, 0, 0)
+export var ball_speed = 5.0
