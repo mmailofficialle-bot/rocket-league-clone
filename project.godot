@@ -1,0 +1,5 @@
+[project]
+editor_scale = 1.0
+name = "nivmo_1game"
+description = "Rocket League style game in Godot 4"
+main_scene = "res://scenes/Main.tscn"
