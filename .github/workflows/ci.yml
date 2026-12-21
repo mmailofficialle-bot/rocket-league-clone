@@ -18,9 +18,10 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Godot Export for Android
-        uses: barichello/godot-ci@4.3
+        uses: gamecrewdotgodot/export-project-godot-action@v2
         with:
           project: nivmo_1game/project.godot
+          export_method: "ExportPC"
           export_preset: "Android"
 
       - name: Upload APK
