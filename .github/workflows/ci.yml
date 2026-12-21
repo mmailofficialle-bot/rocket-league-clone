@@ -20,7 +20,7 @@ jobs:
       - name: Godot Export for Android
         uses: gamecrewdotgodot/export-project-godot-action@v2
         with:
-          project: nivmo_1game/project.godot
+          project: /workspace/project/project.godot
           export_method: "ExportPC"
           export_preset: "Android"
 
