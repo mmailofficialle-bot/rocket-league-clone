@@ -1,0 +1,33 @@
+name: Godot CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+    container:
+      image: nvivo/godot:4.3-stable
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run a one-line script
+        run: echo "Hello, world!"
+
+      - name: Godot Export PC
+        uses: gamecrewdotgodot/export-project-godot-action@v2
+        with:
+          project: nivmo_1game/project.godot
+          export_method: "ExportPC"
+          export_preset: "Android"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: nivmo_1game-release
+          path: nivmo_1game/*.apk
